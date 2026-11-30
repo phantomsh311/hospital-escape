@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Class 5 · Hospital Escape</title><style>
+:root{--bg:#fffdf8;--fg:#243c38;--cd:#eaf4ee;--ac:#356b5b;--ok:#16a34a;--no:#dc2626;--bd:#cbd5e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--fg:#eef1f7;--cd:#1d2230;--ac:#7aa7ff;--ok:#4ade80;--no:#f87171;--bd:#38405a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--fg:#eef1f7;--cd:#1d2230;--ac:#7aa7ff;--ok:#4ade80;--no:#f87171;--bd:#38405a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:760px;margin:auto;padding:14px}h1{font-size:1.3rem;margin:.2em 0}h2{font-size:1.15rem}.tag{font-size:.8rem;opacity:.75}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+button,select,input,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 12px}
+button{cursor:pointer;background:var(--ac);color:#fff;border:0}button:disabled{opacity:.7}button.s{background:var(--bg);color:var(--fg);border:1px solid var(--bd)}
+input,textarea,select{width:100%;box-sizing:border-box;margin:4px 0}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g button{min-height:56px;font-weight:600}
+.c0{background:#e21b3c!important}.c1{background:#1368ce!important}.c2{background:#d89e00!important}.c3{background:#26890c!important}
+.g button.ok{outline:4px solid var(--ok)}.g button.no{opacity:.45}.m{font-size:.85rem;opacity:.8}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fc{min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:8px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.t{font-size:1.4rem;background:var(--cd);color:var(--fg);border:2px solid var(--bd)}.t.sel{border-color:var(--ac)}.t.ok{border-color:var(--ok);opacity:.6}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--no);font-weight:700}mark{background:#ffd84d;color:#222;border-radius:4px;padding:0 3px;cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:var(--cd);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff}
+main>.card:nth-of-type(2){background:#D3E7F5}main>.card:nth-of-type(3){background:#CDE8D5}main>.card:nth-of-type(4){background:#E3DDF4}main>.card:nth-of-type(5){background:#FAEDBF}main>.card:nth-of-type(6){background:#F8DCD0} @media(prefers-color-scheme:dark){main>.card{background:var(--cd)!important}}</style></head><body><main><p class=tag>Unit 3 · Health, Services and Communication · Task 5 · Escape room</p><h1>🏥 Hospital Escape</h1>
+<div class=card><p><b>A heat wave hit the city 🌡️</b> The hospital is full and the medicine room is locked. Solve 4 challenges to get the 4-digit code!</p><p>XP: <b id=xp>0</b> · Badge: <b id=bd>—</b> · Code: <b id=cd>_ _ _ _</b></p></div>
+<div class=card><h2>1 · Riddles</h2><p>“I take sick people to the hospital very fast. What am I?”</p><input id=a1 placeholder="Type the answer"><p>“You buy medicine here.”</p><input id=a1b placeholder="Type the answer"><button data-c=1>Check</button> <b id=r1></b></div>
+<div class=card><h2>2 · Who is it?</h2><p>At the hospital, who helps the doctor and takes care of patients?</p><div class=row><button class=s data-c=2 data-v=0>A nurse</button><button class=s data-c=2 data-v=1>A pilot</button><button class=s data-c=2 data-v=2>A teacher</button></div><b id=r2></b></div>
+<div class=card><h2>3 · Order the words</h2><p id=wd></p><p><b id=ws></b></p><button class=s id=wr>Reset</button> <button data-c=3>Check</button> <b id=r3></b></div>
+<div class=card><h2>4 · Listen</h2><button id=pl>🔊 Play</button><button class=s id=transcript type=button>Show transcript</button><p class=m id=tx hidden>“Please call an ambulance. It is an emergency!”</p><p>What does the person need?</p><div class=row><button class=s data-c=4 data-v=0>An ambulance</button><button class=s data-c=4 data-v=1>A pharmacy</button><button class=s data-c=4 data-v=2>An appointment</button></div><b id=r4></b></div>
+<div class=card><h2>🔐 Final lock</h2><input id=fin inputmode=numeric maxlength=4 placeholder="4-digit code"><button id=fb>Open</button> <b id=rf></b><p><button class=s id=replay>Play again</button></p></div></main><script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sh=a=>[...a].sort(()=>Math.random()-.5),esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function cards(R,l){R.innerHTML=l.map((c,i)=>'<div class=fc data-i="'+i+'">'+c[0]+'</div>').join('');$$('#'+R.id+' .fc').forEach(d=>d.onclick=()=>{const c=l[d.dataset.i];d.dataset.f=d.dataset.f?'':'1';d.innerHTML=d.dataset.f?c[1]:c[0]})}
+function tabs(ids){const b=$$('.tabs button');b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.classList.remove('on'));x.classList.add('on');ids.forEach(d=>$('#'+d).hidden=d!=ids[i])});b[0].click()}
+function quiz(R,items,time){let i=0,s=0,ok=0,t,left;
+function end(){R.innerHTML='<h2>🏆 '+s+' points</h2><p>'+ok+' / '+items.length+' correct</p><button id=again>Play again</button>';$('#again').onclick=()=>{i=s=ok=0;show()}}
+function show(){clearInterval(t);if(i>=items.length)return end();const it=items[i];left=time||0;
+R.innerHTML='<p class=m>Question '+(i+1)+' / '+items.length+' · '+s+' pts'+(time?' · ⏱ <b id=tm>'+left+'</b>s':'')+'</p><h2>'+it.q+'</h2><div class=g>'+sh(it.o.map((o,k)=>k)).map((k,j)=>'<button class="c'+j%4+'" data-k="'+k+'">'+it.o[k]+'</button>').join('')+'</div><p id=fb></p>';
+$$('.g button').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+if(time)t=setInterval(()=>{left--;$('#tm').textContent=left;if(left<=0)pick(-1)},1000)}
+function pick(k){clearInterval(t);const it=items[i],good=k==it.a;if(good){ok++;s+=100+(time?left*5:0)}
+$$('.g button').forEach(b=>{b.disabled=true;if(+b.dataset.k==it.a)b.classList.add('ok');else b.classList.add('no')});
+$('#fb').innerHTML=(good?'<span class=good>✅ Correct!</span>':k<0?'<span class=bad>⏰ Time’s up!</span>':'<span class=bad>❌ Not quite.</span>')+' '+(it.e||'')+'<br><br><button id=nx>Next →</button>';$('#nx').onclick=()=>{i++;show()}}
+show()}
+const D={1:'6',2:'1',3:'9',4:'4'},got={};let xp=0;
+function win(c,ok,id){if(ok&&!got[c]){got[c]=1;xp+=100;$('#xp').textContent=xp;const n=Object.keys(got).length;$('#bd').textContent=n>=3?'🩺 Doctor':n>=2?'💉 Nurse':'🌱 Intern';$('#cd').textContent=[1,2,3,4].map(k=>got[k]?D[k]:'_').join(' ')}
+$('#'+id).innerHTML=ok?'<span class=good>✅ Digit: '+D[c]+'</span>':'<span class=bad>❌ Try again</span>'}
+$('[data-c="1"]:not(.s)').onclick=()=>win(1,$('#a1').value.trim().toLowerCase().replace(/^(an?|the)\s+/, '')=='ambulance'&&$('#a1b').value.trim().toLowerCase().replace(/^(an?|the)\s+/, '')=='pharmacy','r1');
+$$('button.s[data-c="2"]').forEach(b=>b.onclick=()=>win(2,b.dataset.v==0,'r2'));
+let pick=[];const W=sh(['Where','is','the','emergency','room','?']);$('#wd').innerHTML=W.map(x=>'<button class=s>'+x+'</button>').join(' ');
+$$('#wd button').forEach(b=>b.onclick=()=>{pick.push(b.textContent);b.disabled=true;$('#ws').textContent=pick.join(' ')});
+$('#wr').onclick=()=>{pick=[];$('#ws').textContent='';$$('#wd button').forEach(b=>b.disabled=false)};
+$('button[data-c="3"]').onclick=()=>win(3,pick.join(' ')=='Where is the emergency room ?','r3');
+$('#transcript').onclick=()=>{$('#tx').hidden=!$('#tx').hidden};$('#pl').onclick=()=>{try{if(!('speechSynthesis' in window))throw Error('Audio unavailable');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Please call an ambulance. It is an emergency!');u.lang='en-US';u.onerror=()=>{$('#tx').hidden=false};speechSynthesis.speak(u)}catch(e){$('#tx').hidden=false}};
+$$('button.s[data-c="4"]').forEach(b=>b.onclick=()=>win(4,b.dataset.v==0,'r4'));
+$('#fb').onclick=()=>{const ok=Object.keys(got).length===4&&$('#fin').value.trim()==='6194';$('#rf').innerHTML=ok?'<span class=good>🎉 Open! You are the Chief Doctor 👑</span>':'<span class=bad>Complete all four challenges and check your code.</span>';if(ok){$('#bd').textContent='👑 Chief Doctor';$('#rf').innerHTML+='<br>Health Heroes XP: '+xp+' / 400 · Take a screenshot of your badge.'}};$('#replay').onclick=()=>location.reload();</script></body></html>
